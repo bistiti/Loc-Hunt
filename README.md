@@ -119,14 +119,14 @@ voir **`ROUTINE.md`**. Exemple (cron, le plus robuste) :
 
 ---
 
-## Comment fonctionne la recherche
+## Exemple : Comment fonctionne la recherche actuelle (à modifier dans `config.md`)
 
 - **Cible :** logement entier — **appartement ou maison**, T2 / T3 / etc. (2 pièces et plus), meublé **ou** non meublé, **longue durée** (location à l'année)
 - **Exclusions strictes :** locations saisonnières / vacances / courte durée / meublé de tourisme
 - **Budget :** ≤ 1 500 € charges comprises (léger dépassement toléré mais marqué LOW)
 - **Plateformes :** LeBonCoin + PAP (particuliers, sans frais d'agence) + Bien'ici + SeLoger (+ Logic-Immo / Jinka en option)
 
-### Logique de priorité
+### Exemple : Logique de priorité actuelle (à modifier dans `config.md`)
 
 | Priorité | Règle |
 |---|---|
