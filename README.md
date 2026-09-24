@@ -1,4 +1,4 @@
-# 🏠 Loc-Hunt — Recherche de location automatisée (Monaco / Côte d'Azur)
+# 🏠 Loc-Hunt — Recherche de location automatisée (Exemple actuel : Monaco / Côte d'Azur)
 
 Un workflow piloté par l'IA qui **cherche des locations plusieurs fois par jour** sur les plateformes
 françaises, **suit les annonces dans un tableur**, **rédige des messages de contact personnalisés**, et
@@ -119,14 +119,14 @@ voir **`ROUTINE.md`**. Exemple (cron, le plus robuste) :
 
 ---
 
-## Comment fonctionne la recherche
+## Comment fonctionne la recherche actuelle
 
 - **Cible :** logement entier — **appartement ou maison**, T2 / T3 / etc. (2 pièces et plus), meublé **ou** non meublé, **longue durée** (location à l'année)
 - **Exclusions strictes :** locations saisonnières / vacances / courte durée / meublé de tourisme
 - **Budget :** ≤ 1 500 € charges comprises (léger dépassement toléré mais marqué LOW)
 - **Plateformes :** LeBonCoin + PAP (particuliers, sans frais d'agence) + Bien'ici + SeLoger (+ Logic-Immo / Jinka en option)
 
-### Logique de priorité
+### Logique de priorité actuelle
 
 | Priorité | Règle |
 |---|---|
