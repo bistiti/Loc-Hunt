@@ -100,8 +100,13 @@ EMMENAGEMENT=Dès que possible
 
 ```
 VOTRE_EMAIL=jfds.cie@gmail.com
+RECAP_DESTINATAIRE=destinataire@example.com   # seule adresse à laquelle la routine peut écrire
 GMAIL_ACCOUNT_INDEX=0
 ```
+
+- `VOTRE_EMAIL` : compte connecté à Claude ; il reçoit les alertes et **envoie** le récapitulatif.
+- `RECAP_DESTINATAIRE` : **une seule** adresse. Le hook `scripts/garde_envoi.py` bloque tout envoi vers une autre.
+  À remplir dans `config.md` seulement (ce fichier exemple est public).
 
 `GMAIL_ACCOUNT_INDEX` : index du compte utilisé par le connecteur Gmail MCP.
 - `0` = premier compte Google connecté
@@ -132,7 +137,7 @@ ci-dessous à ces emails (la skill lit ce label pour extraire les annonces).
 
 ```
 GMAIL_LABEL=Loc-Hunt
-GMAIL_EXPEDITEURS=leboncoin.fr, seloger.com, pap.fr, bienici.com, logic-immo.com, jinka.fr
+GMAIL_EXPEDITEURS=recherche.leboncoin.fr, seloger.com, pap.fr, bienici.com, logic-immo.com, jinka.fr
 GMAIL_FENETRE=3d          # ne relire que les emails des N derniers jours (opérateur newer_than de Gmail)
 ```
 
@@ -141,6 +146,19 @@ Comment créer les alertes :
 - **SeLoger / Logic-Immo / Bien'ici** : créez un compte → « Enregistrer la recherche » → alertes email.
 - **PAP** : « Créer une alerte email » depuis la page de résultats.
 - **Jinka** (agrégateur, en complément) : ne remplace pas les alertes LeBonCoin et SeLoger → voir la section Jinka plus bas.
+
+## Collecteur de sites d'agences
+
+`scripts/collecter_agences.py` lit les annonces de location sur les sites de Foncia, Citya et Orpi.
+
+```
+COLLECTEUR_SITES=foncia, citya, orpi     # laisser vide pour désactiver
+```
+
+> Les mentions légales de ces trois sites interdisent la reproduction de leurs contenus sans accord, sans viser les robots
+> ni la consultation automatisée. Le script garde donc le lien et les faits utiles, respecte robots.txt et s'arrête au
+> premier refus. Usage strictement personnel : ne republiez rien.
+> **lesiteimmo.com et Laforêt** interdisent expressément l'extraction : créez plutôt une alerte email chez eux.
 
 ## URLs de recherche par plateforme (si `MODE_RECHERCHE=navigateur`)
 

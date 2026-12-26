@@ -180,11 +180,13 @@ Pratique pour tester, moins adapté qu'un cron pour une routine quotidienne de f
 > Python est `python` sous Windows (`python3` sous Linux/macOS) — les deux sont déjà couverts.
 
 Un fichier **`.claude/settings.json` est fourni** dans le dépôt : il pré-autorise (relisez-le !) uniquement
-les outils dont la routine a besoin en mode `email` — votre connecteur **Gmail**, les deux **scripts fixes**
-`scripts/creer_tracker.py` et `scripts/update_tracker.py`, et la création de dossiers. **Aucune exécution de
+les outils dont la routine a besoin en mode `email` : votre connecteur **Gmail** (lecture et envoi), les **scripts fixes**
+`scripts/creer_tracker.py`, `scripts/update_tracker.py` et `scripts/collecter_agences.py`, et la création de dossiers. **Aucune exécution de
 Python arbitraire** n'est autorisée : par sécurité, toutes les écritures du tableur passent par
 `update_tracker.py`.
 
+- L'envoi d'email passe par le hook `scripts/garde_envoi.py`, qui bloque tout destinataire autre que
+  `RECAP_DESTINATAIRE`, les Cc/Cci et les pièces jointes. Il ne reconnaît que les outils nommés `*Gmail*__send_message`.
 - Le lanceur `run_loc_hunt.sh` ajoute `--permission-mode acceptEdits` : les écritures de fichiers (tableur,
   messages de contact) sont acceptées automatiquement, sans élargir la liste d'outils autorisés.
 - Les **noms des outils MCP** listés dans `settings.json` sont ceux du connecteur Gmail de la session de départ ;

@@ -38,10 +38,13 @@ Loc-Hunt/
 │   └── README.md          ← schéma des colonnes du tableur
 ├── scripts/
 │   ├── creer_tracker.py   ← crée le fichier .xlsx (optionnel — la skill le fait sinon)
+│   ├── collecter_agences.py ← lit les locations sur les sites Foncia, Citya et Orpi
+│   ├── garde_envoi.py    ← bloque tout envoi d'email hors RECAP_DESTINATAIRE
 │   ├── update_tracker.py  ← ajoute/dédoublonne les annonces dans le tableur (script fixe)
 │   ├── run_loc_hunt.sh    ← lance /loc-hunt en non-interactif (cron, Linux/macOS)
 │   ├── run_loc_hunt.ps1   ← idem sous Windows (Planificateur de tâches)
 │   └── run_loc_hunt.bat   ← wrapper appelé par la tâche planifiée (voir ROUTINE.md)
+├── tests/                 ← tests hors ligne (python3 -m unittest discover tests)
 ├── outreach/              ← messages de contact générés (ignoré par git)
 └── .gitignore
 ```

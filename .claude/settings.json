@@ -9,13 +9,30 @@
       "Bash(python3 scripts/update_tracker.py *)",
       "Bash(py -3 scripts/creer_tracker.py *)",
       "Bash(py -3 scripts/update_tracker.py *)",
+      "Bash(python scripts/collecter_agences.py)",
+      "Bash(python3 scripts/collecter_agences.py)",
+      "Bash(py -3 scripts/collecter_agences.py)",
       "Bash(pip install openpyxl)",
       "Bash(python -m pip install openpyxl)",
       "Bash(mkdir -p *)",
       "mcp__claude_ai_Gmail__list_labels",
       "mcp__claude_ai_Gmail__search_threads",
       "mcp__claude_ai_Gmail__get_thread",
-      "mcp__claude_ai_Gmail__create_draft"
+      "mcp__claude_ai_Gmail__create_draft",
+      "mcp__claude_ai_Gmail__send_message"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*Gmail.*__(send_message|reply|forward)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/garde_envoi.py\" || python3 \"$CLAUDE_PROJECT_DIR/scripts/garde_envoi.py\" || exit 2"
+          }
+        ]
+      }
     ]
   }
 }
