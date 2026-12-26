@@ -22,6 +22,6 @@ Suis **à la lettre** les instructions opérationnelles de la skill ci-dessous, 
 @skill.md
 
 ## 4. Critères de réussite (rappel)
-- Tableur `Logements` mis à jour : aucun doublon d'URL, aucun studio/T1, aucun saisonnier, rien dans les zones à éviter (Ariane).
+- Tableur `Logements` mis à jour : aucun doublon d'URL, aucun logement sous `PIECES_MIN` pièces, aucun DPE affiché hors `DPE_ACCEPTES`, aucun saisonnier, rien dans les zones à éviter (Ariane).
 - Fichiers de contact `.txt` enregistrés pour chaque annonce HIGH.
 - Email récapitulatif envoyé (TOUJOURS, même si zéro nouvelle annonce).

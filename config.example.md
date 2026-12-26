@@ -3,7 +3,7 @@
 > Copiez ce fichier vers `config.md` et remplissez vos informations.
 > `config.md` est ignoré par git — vos données personnelles restent en local.
 >
-> Les valeurs ci-dessous sont **pré-remplies pour une recherche « logement entier, ≤ 1 500 € CC,
+> Les valeurs ci-dessous sont **pré-remplies pour une recherche « logement entier, ≤ 1 600 € CC,
 > secteur Monaco / Côte d'Azur »**. Ajustez ce qui doit l'être (surtout la section « Vous »).
 
 ---
@@ -34,7 +34,7 @@ LIEN_DOSSIERFACILE=https://locataire.dossierfacile.logement.gouv.fr/public-file/
 > gratuit sur https://www.dossierfacile.logement.gouv.fr). La skill le **joint à chaque message de contact** —
 > le bailleur/l'agence consulte tout le dossier en un clic, sans pièce jointe. Laissez vide si vous n'en avez pas.
 
-> Règle usuelle des bailleurs : revenus ≈ 3× le loyer. Pour 1 500 € de loyer → ~4 500 € de revenus
+> Règle usuelle des bailleurs : revenus ≈ 3× le loyer. Pour 1 600 € de loyer → ~4 800 € de revenus
 > (garant ou dispositif **Visale** si en dessous). Le message de contact mentionnera ces points.
 
 ## Zones cibles
@@ -52,25 +52,29 @@ ZONES_A_EVITER=quartier de l'Ariane (Nice Est, 06300)
 > mais le quartier de l'**Ariane** (Nice Est) en est **exclu** — et il jouxte La Trinité. Une annonce affichée
 > « Nice », « Nice Est » ou « La Trinité » peut en fait s'y trouver : vérifiez l'adresse/le quartier exact.
 
-> ⚠️ **Monaco (98000)** : loyers très élevés — un logement entier < 1 500 € y est quasi introuvable.
+> ⚠️ **Monaco (98000)** : loyers très élevés — un logement entier < 1 600 € y est quasi introuvable.
 > Il reste dans la liste au cas où, mais l'essentiel des résultats viendra des communes françaises limitrophes.
 
 ## Budget
 
 ```
-LOYER_MAX=1500          # charges comprises (CC)
-LOYER_MAX_HORS_CHARGES=1400   # si le loyer est affiché hors charges
+LOYER_MAX=1600          # charges comprises (CC)
+LOYER_MAX_HORS_CHARGES=1500   # si le loyer est affiché hors charges
 ```
 
 ## Type de logement
 
 ```
 TYPE_LOGEMENT=entier                 # logement entier (pas de colocation)
-TYPES_BIEN=appartement et maison     # logement entier T2/T3/… (2 pièces et plus), maison incluse
-PIECES_MIN=2                         # nb de pièces minimum (T2 = 2 pièces, T3 = 3, …) — exclut studio/T1
+TYPES_BIEN=appartement et maison     # logement entier T4/T5/… (4 pièces et plus), maison incluse
+PIECES_MIN=4                         # nb de pièces minimum (T4 = 4 pièces) : exclut studio, T1, T2 et T3
+DPE_ACCEPTES=A, B, C, D              # classes énergie acceptées : E, F et G sont rejetées
 MEUBLE=indifférent                   # meublé ET non meublé
 DUREE=longue durée (location à l'année)   # EXCLURE saisonnier / vacances / courte durée
 ```
+
+> `DPE_ACCEPTES` : si l'annonce (ou l'email d'alerte) n'indique pas le DPE, elle est **gardée** avec la note
+> « DPE à vérifier », mais jamais classée HIGH. Le DPE français n'est pas exigé pour les annonces situées à Monaco.
 
 ## Mode de recherche
 
@@ -122,7 +126,7 @@ mkdir -p ~/loc-hunt-cote-azur/outreach
 
 ## Alertes email (si `MODE_RECHERCHE=email`)
 
-Créez une alerte sur chaque plateforme avec vos critères (communes, loyer ≤ 1 500 €, **T2 et plus**), en
+Créez une alerte sur chaque plateforme avec vos critères (communes, loyer ≤ 1 600 €, **T4 et plus**, DPE A à D si le filtre existe), en
 faisant arriver les emails sur `VOTRE_EMAIL`. Puis, dans Gmail, créez un **filtre** qui applique le label
 ci-dessous à ces emails (la skill lit ce label pour extraire les annonces).
 
@@ -136,7 +140,7 @@ Comment créer les alertes :
 - **LeBonCoin** : lancez la recherche filtrée → « 🔔 Recevoir les nouveautés / Enregistrer la recherche ».
 - **SeLoger / Logic-Immo / Bien'ici** : créez un compte → « Enregistrer la recherche » → alertes email.
 - **PAP** : « Créer une alerte email » depuis la page de résultats.
-- **Jinka** (agrégateur, recommandé) : une seule alerte couvrant plusieurs sites → voir la section Jinka plus bas.
+- **Jinka** (agrégateur, en complément) : ne remplace pas les alertes LeBonCoin et SeLoger → voir la section Jinka plus bas.
 
 ## URLs de recherche par plateforme (si `MODE_RECHERCHE=navigateur`)
 
@@ -146,44 +150,47 @@ Comment créer les alertes :
 
 ### LeBonCoin (leboncoin.fr) — la plus complète, particuliers + agences
 
-`category=10` = Locations · `real_estate_type=1,2` = maison+appartement · `rooms=2-max` = 2 pièces et plus (T2+) · `price=min-1500` · `locations=Commune_CodePostal`
+`category=10` = Locations · `real_estate_type=1,2` = maison+appartement · `rooms=4-max` = 4 pièces et plus (T4+) · `energy_rate=a,b,c,d` = DPE A à D · `price=min-1600` · `locations=Commune_CodePostal`
 
 ```
-LBC_URL=https://www.leboncoin.fr/recherche?category=10&real_estate_type=1,2&rooms=2-max&price=min-1500&locations=Beausoleil_06240,Cap-d'Ail_06320,La-Turbie_06320,Roquebrune-Cap-Martin_06190,Villefranche-sur-Mer_06230,Beaulieu-sur-Mer_06310,Èze_06360,Menton_06500,Nice_06000,La-Trinité_06340
+LBC_URL=https://www.leboncoin.fr/recherche?category=10&real_estate_type=1,2&rooms=4-max&price=min-1600&energy_rate=a,b,c,d&locations=Beausoleil_06240,Cap-d'Ail_06320,La-Turbie_06320,Roquebrune-Cap-Martin_06190,Villefranche-sur-Mer_06230,Beaulieu-sur-Mer_06310,Èze_06360,Menton_06500,Nice_06000,La-Trinité_06340
 ```
 
 ### PAP (pap.fr) — de particulier à particulier (sans frais d'agence)
 
-Base : `https://www.pap.fr/annonce/locations` → filtrer par communes + loyer max 1 500 €.
+Base : `https://www.pap.fr/annonce/locations` → filtrer par communes + loyer max 1 600 €.
 ```
-PAP_URL=https://www.pap.fr/annonce/locations-menton-06500-g43769-1500?geo_objets_ids=... (à finaliser depuis le site : saisir chaque commune, prix max 1500)
+PAP_URL=https://www.pap.fr/annonce/locations-menton-06500-g43769-1600?geo_objets_ids=... (à finaliser depuis le site : saisir chaque commune, prix max 1600)
 ```
 
 ### SeLoger (seloger.com) — agences
 
-Base : `https://www.seloger.com/immobilier/locations/` → communes + budget 1 500 € + types **appartement ET maison**.
+Base : `https://www.seloger.com/immobilier/locations/` → communes + budget 1 600 € + types **appartement ET maison**.
 ```
 SELOGER_URL=https://www.seloger.com/immobilier/locations/nice/  # ⚠️ protection anti-bot forte : la skill navigue lentement, filtre à la main
 ```
 
 ### Bien'ici (bienici.com) — agences + particuliers, bonne carte
 
-Base : `https://www.bienici.com/recherche/location/` → dessiner la zone Monaco + littoral, loyer max 1 500 €.
+Base : `https://www.bienici.com/recherche/location/` → dessiner la zone Monaco + littoral, loyer max 1 600 €.
 ```
-BIENICI_URL=https://www.bienici.com/recherche/location/beausoleil-06240?prix-max=1500
+BIENICI_URL=https://www.bienici.com/recherche/location/beausoleil-06240?prix-max=1600
 ```
 
 ### Logic-Immo (logic-immo.com) — optionnel
 
 ```
-LOGICIMMO_URL=https://www.logic-immo.com/location-immobilier-alpes-maritimes-06,00_1/options/groupprptypesids=1,2/pricemax=1500
+LOGICIMMO_URL=https://www.logic-immo.com/location-immobilier-alpes-maritimes-06,00_1/options/groupprptypesids=1,2/pricemax=1600
 ```
 
-### Jinka (jinka.fr) — ACTIVÉ, agrégateur (LBC + PAP + SeLoger + Logic-Immo…)
+### Jinka (jinka.fr) : ACTIVÉ, agrégateur en complément
 
-Jinka regroupe plusieurs plateformes en **une seule alerte** : c'est la source principale recommandée en
-mode `email`. Jinka n'a **pas d'API publique** — deux façons de l'intégrer :
-1. **Alertes email** (recommandé, sans identifiants) : créez une alerte Jinka sur vos communes/budget/T2+,
+> ⚠️ Suite à deux décisions de la cour d'appel de Versailles (SeLoger le 16/12/2025, LeBonCoin le 14/04/2026),
+> Jinka ne reprend plus les annonces de LeBonCoin ni du groupe SeLoger (Logic-Immo compris).
+> Créez donc des alertes **directement** sur ces sites.
+
+Jinka n'a **pas d'API publique** — deux façons de l'intégrer :
+1. **Alertes email** (recommandé, sans identifiants) : créez une alerte Jinka sur vos communes/budget/T4+,
    faites-la arriver sur `VOTRE_EMAIL`, et la skill lit ces emails via Gmail pour en extraire les annonces.
 2. **Connexion navigateur** : la skill se connecte à votre compte Jinka en session (mode `navigateur`).
 
@@ -198,7 +205,7 @@ JINKA_EMAIL_EXPEDITEUR=jinka.fr          # domaine expéditeur des alertes (déj
 1. Compte gratuit sur https://www.jinka.fr → « Créer une alerte ».
 2. Secteur : ajoutez vos communes (Beausoleil, Cap-d'Ail, Roquebrune-Cap-Martin, La Turbie, Nice, Menton, Èze,
    Villefranche-sur-Mer, Beaulieu-sur-Mer, La Trinité) — **excluez le quartier de l'Ariane** si l'option existe.
-3. Critères : location, **T2 et plus**, loyer max 1 500 €, longue durée.
+3. Critères : location, **T4 et plus**, DPE A à D si le filtre existe, loyer max 1 600 €, longue durée.
 4. Réception : par **email** sur `VOTRE_EMAIL` (fréquence temps réel / quotidien).
 5. Vérifiez que votre filtre Gmail applique bien le label `GMAIL_LABEL` aux emails `jinka.fr`.
 

@@ -25,10 +25,10 @@ Définissez `DOSSIER_RECHERCHE` dans `config.md`. La skill crée le fichier au p
 | Loyer CC (€) | Nombre | Loyer mensuel charges comprises |
 | Charges comprises | Oui/Non/Inconnu | |
 | Surface (m²) | Nombre | |
-| Type | Texte | Appartement ou maison — T2 / T3 / etc. (2 pièces et plus) |
+| Type | Texte | Appartement ou maison — T4 et plus (4 pièces minimum) |
 | Meublé | Oui/Non/Inconnu | |
 | Disponible le | Date | Date de disponibilité |
-| DPE | Texte | A–G si affiché |
+| DPE | Texte | A à D si affiché, vide si à vérifier |
 | Contact | Texte | Agence / particulier + téléphone si visible |
 | Notes | Texte | Détails divers (ex. « vérifier montant des charges ») |
 | Statut | Texte | Voir valeurs ci-dessous |

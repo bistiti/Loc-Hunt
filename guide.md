@@ -27,7 +27,7 @@ messages de contact, et envoie un email récap actionnable depuis le téléphone
 ## Spécificités du secteur Monaco / Côte d'Azur
 
 - **Monaco (98000)** est une principauté : marché à part, loyers parmi les plus chers au monde. Un logement
-  entier < 1 500 € y est quasi introuvable → l'essentiel des résultats vient des **communes françaises limitrophes**.
+  entier < 1 600 € y est quasi introuvable → l'essentiel des résultats vient des **communes françaises limitrophes**.
 - **Communes limitrophes de Monaco** (idéales si vous y travaillez) : **Beausoleil, Cap-d'Ail,
   Roquebrune-Cap-Martin, La Turbie** → ce sont les zones **HIGH**.
 - **Zone à éviter** : le **quartier de l'Ariane** (Nice Est) jouxte La Trinité. Il est **exclu**
@@ -63,11 +63,11 @@ skill les **lit** via le connecteur Gmail (le même qui envoie déjà le récap)
 scraping, et on reste dans les conditions d'utilisation des sites.
 
 ### Démarches (une seule fois)
-1. **Créer les alertes** sur chaque plateforme, avec vos critères (communes, loyer ≤ 1 500 €, **T2 et plus**) :
+1. **Créer les alertes** sur chaque plateforme, avec vos critères (communes, loyer ≤ 1 600 €, **T4 et plus**, DPE A à D si le filtre existe) :
    - LeBonCoin : lancez la recherche filtrée → « 🔔 Recevoir les nouveautés » (compte gratuit requis).
    - SeLoger / Logic-Immo / Bien'ici : « Enregistrer la recherche » → alerte email.
    - PAP : « Créer une alerte email » depuis les résultats.
-   - **Jinka** (agrégateur) : une seule alerte couvre LeBonCoin + PAP + SeLoger + Logic-Immo… → le plus efficace.
+   - **Jinka** (agrégateur) : en complément seulement. Ne reprend plus LeBonCoin ni le groupe SeLoger depuis 2025-2026.
 
    Faites arriver toutes ces alertes sur `VOTRE_EMAIL`.
 2. **Trier dans Gmail** : créez un **filtre** qui applique un label (ex. `Loc-Hunt`) à tout email provenant de
@@ -78,7 +78,7 @@ scraping, et on reste dans les conditions d'utilisation des sites.
    messages de contact, et envoie le récap. Planifiable comme d'habitude via `/schedule`.
 
 ### Limites et parades
-- On dépend de la **couverture des alertes** : créez-en sur plusieurs plateformes (ou une bonne alerte Jinka)
+- On dépend de la **couverture des alertes** : créez-en sur plusieurs plateformes (Jinka seul ne suffit plus)
   pour ne rien rater. Réglez-les au plus **sensible** (rayon large, seuil de prix un peu au-dessus).
 - Les emails d'alerte donnent parfois peu de détails (surface, DPE) : la skill note « à vérifier » ; vous
   confirmez au moment de contacter.
@@ -95,8 +95,9 @@ ne suffit pas. Le mode `navigateur` de la skill marche indifféremment avec *Cla
 
 ## Aller plus loin
 
-### Jinka (agrégateur) — ACTIVÉ (source principale en mode email)
-Jinka regroupe LeBonCoin, PAP, SeLoger, Logic-Immo… en un seul flux avec alertes. Pas d'API publique.
+### Jinka (agrégateur) : ACTIVÉ (source complémentaire en mode email)
+Jinka regroupe plusieurs sites en un seul flux avec alertes, mais **plus LeBonCoin ni le groupe SeLoger**
+(cour d'appel de Versailles, 16/12/2025 et 14/04/2026). Pas d'API publique.
 Deux intégrations possibles (voir `config.md`, `JINKA_METHODE`) :
 - **Alertes email → Gmail** *(recommandé, `JINKA_METHODE=email`)* : créez une alerte Jinka, la skill lit les
   emails d'alerte et en extrait les annonces. Le plus simple, **sans identifiants à partager**. Étapes
@@ -104,8 +105,8 @@ Deux intégrations possibles (voir `config.md`, `JINKA_METHODE`) :
 - **Connexion navigateur** *(`JINKA_METHODE=connexion`)* : la skill se connecte à votre compte Jinka.
   Nécessite vos identifiants (à fournir en local uniquement, jamais dans un fichier committé).
 
-Avec une seule alerte Jinka bien réglée (communes + T2+ + ≤ 1 500 €, l'Ariane exclue), vous couvrez déjà
-l'essentiel des plateformes.
+Réglez l'alerte Jinka sur les mêmes critères (communes, T4+, ≤ 1 600 €, l'Ariane exclue) et gardez en parallèle
+les alertes directes LeBonCoin, SeLoger, Bien'ici et PAP.
 
 ### Autres pistes
 - **Filtre transport** : prioriser les communes bien reliées à Monaco (bus Lignes d'Azur / TER Menton–Monaco–Nice).

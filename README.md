@@ -6,7 +6,7 @@ françaises, **suit les annonces dans un tableur**, **rédige des messages de co
 
 > Adapté du projet [london-property-hunt-public](https://github.com/mikepapadim/london-property-hunt-public)
 > pour le marché **français**, secteur **Monaco et communes limitrophes + Nice et littoral (Menton → La Trinité)**,
-> **logement entier** (appartement ou maison, T2 / T3 / etc., 2 pièces et plus), **≤ 1 500 € charges comprises**.
+> **logement entier** (appartement ou maison, T4 et plus, 4 pièces minimum), **DPE A à D**, **≤ 1 600 € charges comprises**.
 
 ---
 
@@ -80,7 +80,7 @@ Toutes les commandes suivantes se lancent **dans ce dossier `Loc-Hunt`** — c'e
 `config.example.md`, `skill.md`, `scripts/`, etc.
 
 Éditez `config.md` — nom, dossier locataire (revenus/garant), communes, budget, email, et `MODE_RECHERCHE`.
-Les valeurs sont déjà pré-remplies pour « logement entier T2+ ≤ 1 500 € CC, secteur Monaco » : ajustez surtout la section « Vous ».
+Les valeurs sont déjà pré-remplies pour « logement entier T4+, DPE A à D, ≤ 1 600 € CC, secteur Monaco » : ajustez surtout la section « Vous ».
 En **mode `email`** (recommandé), créez aussi vos alertes sur les plateformes + un label Gmail (voir `config.md` / `guide.md`).
 
 ### 2. Créer votre tableur
@@ -121,17 +121,17 @@ voir **`ROUTINE.md`**. Exemple (cron, le plus robuste) :
 
 ## Comment fonctionne la recherche actuelle
 
-- **Cible :** logement entier — **appartement ou maison**, T2 / T3 / etc. (2 pièces et plus), meublé **ou** non meublé, **longue durée** (location à l'année)
+- **Cible :** logement entier — **appartement ou maison**, T4 et plus (4 pièces minimum), **DPE A à D**, meublé **ou** non meublé, **longue durée** (location à l'année)
 - **Exclusions strictes :** locations saisonnières / vacances / courte durée / meublé de tourisme
-- **Budget :** ≤ 1 500 € charges comprises (léger dépassement toléré mais marqué LOW)
+- **Budget :** ≤ 1 600 € charges comprises (léger dépassement toléré mais marqué LOW)
 - **Plateformes :** LeBonCoin + PAP (particuliers, sans frais d'agence) + Bien'ici + SeLoger (+ Logic-Immo / Jinka en option)
 
 ### Logique de priorité actuelle
 
 | Priorité | Règle |
 |---|---|
-| 🟢 **HIGH** | Commune **limitrophe de Monaco** (Beausoleil, Cap-d'Ail, Roquebrune-Cap-Martin, La Turbie, Monaco) + ≤ 1 500 € CC + longue durée + dispo rapide |
-| 🟡 **MEDIUM** | Commune du **littoral** (Nice hors Ariane, Menton, Èze, Villefranche, Beaulieu, La Trinité) dans le budget, ou commune prioritaire avec un bémol (charges à confirmer, DPE F/G, dispo lointaine) |
+| 🟢 **HIGH** | Commune **limitrophe de Monaco** (Beausoleil, Cap-d'Ail, Roquebrune-Cap-Martin, La Turbie, Monaco) + ≤ 1 600 € CC + longue durée + dispo rapide + pièces et DPE confirmés |
+| 🟡 **MEDIUM** | Commune du **littoral** (Nice hors Ariane, Menton, Èze, Villefranche, Beaulieu, La Trinité) dans le budget, ou commune prioritaire avec un bémol (charges, pièces ou DPE à confirmer, dispo lointaine) |
 | ⚪ **LOW** | Léger dépassement de budget, disponibilité lointaine, ou hors des communes listées |
 
 Couleurs dans le tableur : HIGH = vert (`E2EFDA`), MEDIUM = jaune (`FFFFC7`), LOW = rouge (`FCE4D6`).

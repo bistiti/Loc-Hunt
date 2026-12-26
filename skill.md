@@ -20,7 +20,8 @@ Fais tout automatiquement — aucun humain présent. Va au bout de chaque étape
 - Téléphone : [VOTRE_TELEPHONE]
 
 ## CE QU'ON CHERCHE — LOGEMENT ENTIER UNIQUEMENT
-- T2 / T3 / etc. — 2 pièces et plus. **Appartement ET maison entière** (les deux sont recherchés). PAS de studio ni T1, PAS de colocation.
+- [PIECES_MIN] pièces et plus (T[PIECES_MIN]+). **Appartement ET maison entière** (les deux sont recherchés). Rien en dessous de [PIECES_MIN] pièces, PAS de colocation.
+- DPE : classes [DPE_ACCEPTES] uniquement.
 - Loyer : jusqu'à [LOYER_MAX] € charges comprises (ou [LOYER_MAX_HORS_CHARGES] € hors charges).
 - Meublé OU non meublé — les deux conviennent.
 - **LONGUE DURÉE (location à l'année). EXCLURE impérativement** : locations saisonnières, vacances,
@@ -42,6 +43,16 @@ Fais tout automatiquement — aucun humain présent. Va au bout de chaque étape
 ### Filtre durée (obligatoire)
 - Toute mention saisonnier / vacances / courte durée / meublé de tourisme → IGNORER ❌
 
+### Filtre pièces (obligatoire)
+- Moins de [PIECES_MIN] pièces → IGNORER ❌ (compter les PIÈCES, pas les chambres : 3 chambres + séjour = T4)
+- Nombre de pièces non précisé → GARDER, note « nombre de pièces à vérifier », jamais HIGH
+
+### Filtre DPE (obligatoire)
+- Classe énergie dans [DPE_ACCEPTES] → GARDER ✅
+- Toute autre classe → IGNORER ❌ (ne pas confondre avec l'étiquette GES / climat)
+- DPE absent, vierge ou « en cours » → GARDER, note « DPE à vérifier », jamais HIGH. Ne JAMAIS deviner une classe.
+- Monaco (98000) : DPE français non exigé → GARDER, note « Monaco : pas de DPE français »
+
 ## COLLECTE DES ANNONCES — selon [MODE_RECHERCHE]
 
 ### SI [MODE_RECHERCHE] = email  (recommandé, SANS navigateur)
@@ -55,7 +66,7 @@ Les plateformes envoient leurs nouvelles annonces par email ; on les lit via le 
 
 ### SI [MODE_RECHERCHE] = navigateur
 Pour chaque plateforme : ouvrir l'URL de config, appliquer les filtres (communes, loyer max [LOYER_MAX] €,
-type appartement/maison, **2 pièces min → T2+**), TRIER PAR PLUS RÉCENT, relever la 1re page (et 2e si besoin).
+type appartement/maison, **[PIECES_MIN] pièces min**, DPE [DPE_ACCEPTES] si le filtre existe), TRIER PAR PLUS RÉCENT, relever la 1re page (et 2e si besoin).
 
 1. LeBonCoin — [LBC_URL]
 2. PAP — [PAP_URL]   (de particulier à particulier, sans frais d'agence — à privilégier)
@@ -65,10 +76,10 @@ type appartement/maison, **2 pièces min → T2+**), TRIER PAR PLUS RÉCENT, rel
 6. Jinka — seulement si [JINKA_ACTIF]=oui
 
 ### Dans les deux cas — pour chaque annonce, relever puis filtrer :
-Titre · Commune · Code postal · Loyer CC · Charges comprises (oui/non) · Surface m² · Type (T2/T3/…)
+Titre · Commune · Code postal · Loyer CC · Charges comprises (oui/non) · Surface m² · Type (T4/T5/…)
 · Meublé (oui/non) · Disponible le · DPE si affiché · Contact (agence/particulier + tél si visible) · URL.
 
-Filtres obligatoires avant d'ajouter : **2 pièces minimum** (rejeter studio/T1), **longue durée** (rejeter
+Filtres obligatoires avant d'ajouter : **[PIECES_MIN] pièces minimum**, **DPE [DPE_ACCEPTES]** (absent → « à vérifier »), **longue durée** (rejeter
 saisonnier/vacances), **loyer ≤ [LOYER_MAX] €** (jusqu'à +150 € toléré → priorité LOW),
 **hors zones à éviter** (rejeter [ZONES_A_EVITER]).
 
@@ -91,8 +102,9 @@ Fichier : [DOSSIER_RECHERCHE]/loc_hunt.xlsx — feuille : `Logements`.
 
 Priorité :
 - HIGH   : commune prioritaire [ZONES_PRIORITAIRES] + loyer ≤ [LOYER_MAX] € + longue durée + dispo rapide
+           + nombre de pièces confirmé + DPE confirmé dans [DPE_ACCEPTES] (sauf Monaco)
 - MEDIUM : commune secondaire [ZONES_SECONDAIRES] dans le budget, OU commune prioritaire avec un bémol
-           (charges à confirmer, dispo un peu lointaine, DPE F/G)
+           (charges, pièces ou DPE à confirmer, dispo un peu lointaine)
 - LOW    : léger dépassement de budget, dispo lointaine, ou hors des zones listées
 
 Couleurs de ligne : HIGH = E2EFDA (vert), MEDIUM = FFFFC7 (jaune), LOW = FCE4D6 (rouge/orange).
@@ -139,7 +151,8 @@ Enregistrer un .txt par annonce HIGH dans [DOSSIER_RECHERCHE]/outreach/
 (nom : `AAAA-MM-JJ_commune_plateforme_prix.txt`, contenu = le message prêt à envoyer).
 
 ## CRITÈRES DE RÉUSSITE
-- Feuille `Logements` mise à jour, aucune location saisonnière ajoutée, aucune > [LOYER_MAX]+150 €.
+- Feuille `Logements` mise à jour, aucune location saisonnière ajoutée, aucune > [LOYER_MAX]+150 €,
+  aucune sous [PIECES_MIN] pièces, aucun DPE affiché hors [DPE_ACCEPTES].
 - Déduplication effective (aucun doublon d'URL).
 - Fichiers de contact enregistrés pour les annonces HIGH.
 - Email envoyé (toujours, même si zéro nouvelle annonce).
@@ -163,7 +176,9 @@ Enregistrer un .txt par annonce HIGH dans [DOSSIER_RECHERCHE]/outreach/
 | `[ZONES_PRIORITAIRES]` | Beausoleil, Cap-d'Ail, Roquebrune-Cap-Martin, La Turbie, Monaco | config.md |
 | `[ZONES_SECONDAIRES]` | Nice (hors Ariane), Menton, Èze, Villefranche-sur-Mer, Beaulieu-sur-Mer, La Trinité | config.md |
 | `[ZONES_A_EVITER]` | quartier de l'Ariane (Nice Est) | config.md |
-| `[LOYER_MAX]` | 1500 | config.md |
+| `[LOYER_MAX]` | 1600 | config.md |
+| `[PIECES_MIN]` | 4 | config.md |
+| `[DPE_ACCEPTES]` | A, B, C, D | config.md |
 | `[EMMENAGEMENT]` | Dès que possible | config.md |
 | `[VOTRE_EMAIL]` | jfds.cie@gmail.com | config.md |
 | `[DOSSIER_RECHERCHE]` | ~/loc-hunt-cote-azur | config.md |
